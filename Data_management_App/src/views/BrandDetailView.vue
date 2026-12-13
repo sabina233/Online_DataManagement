@@ -68,7 +68,7 @@
                                     (row as any)[`${col.key}_diff`] < 100 ? 'text-danger' : 'text-success',
                                     {'bg-q': col.isQ}
                                 ]">
-                                {{ formatNum((row as any)[`${col.key}_diff`]).includes('.') ? (row as any)[`${col.key}_diff`].toFixed(2) : (row as any)[`${col.key}_diff`] }}%
+                                {{ formatNum((row as any)[`${col.key}_diff`]).includes('.') ? (row as any)[`${col.key}_diff`].toFixed(1) : (row as any)[`${col.key}_diff`] }}%
                             </td>
                         </template>
                     </tr>
@@ -87,7 +87,7 @@
                                     tableTotals[col.key + '_diff'] < 100 ? 'text-danger' : 'text-success',
                                     {'bg-q': col.isQ}
                                 ]" style="font-weight: 600;">
-                                {{ formatNum(tableTotals[col.key + '_diff']).includes('.') ? tableTotals[col.key + '_diff'].toFixed(2) : tableTotals[col.key + '_diff'] }}%
+                                {{ formatNum(tableTotals[col.key + '_diff']).includes('.') ? tableTotals[col.key + '_diff'].toFixed(1) : tableTotals[col.key + '_diff'] }}%
                             </td>
                         </template>
                     </tr>
@@ -183,11 +183,11 @@
                         <td>{{ formatNum(row.prevAc) }}</td>
                         <td>{{ formatNum(row.prevFc) }}</td>
                         <td :class="row.acYoy !== null && row.acYoy < 100 ? 'text-danger' : 'text-success'">
-                            <span v-if="row.acYoy !== null">{{ row.acYoy.toFixed(2) }}%</span>
+                            <span v-if="row.acYoy !== null">{{ row.acYoy.toFixed(1) }}%</span>
                             <span v-else>-</span>
                         </td>
                         <td :class="row.fcYoy !== null && row.fcYoy < 100 ? 'text-danger' : 'text-success'">
-                            <span v-if="row.fcYoy !== null">{{ row.fcYoy.toFixed(2) }}%</span>
+                            <span v-if="row.fcYoy !== null">{{ row.fcYoy.toFixed(1) }}%</span>
                             <span v-else>-</span>
                         </td>
                     </tr>
@@ -203,11 +203,11 @@
                         <td style="font-weight: 600;">{{ formatNum(yoyTotals.prevAc) }}</td>
                         <td style="font-weight: 600;">{{ formatNum(yoyTotals.prevFc) }}</td>
                         <td :class="yoyTotals.acYoy !== null && yoyTotals.acYoy < 100 ? 'text-danger' : 'text-success'" style="font-weight: 600;">
-                            <span v-if="yoyTotals.acYoy !== null">{{ yoyTotals.acYoy.toFixed(2) }}%</span>
+                            <span v-if="yoyTotals.acYoy !== null">{{ yoyTotals.acYoy.toFixed(1) }}%</span>
                             <span v-else>-</span>
                         </td>
                         <td :class="yoyTotals.fcYoy !== null && yoyTotals.fcYoy < 100 ? 'text-danger' : 'text-success'" style="font-weight: 600;">
-                            <span v-if="yoyTotals.fcYoy !== null">{{ yoyTotals.fcYoy.toFixed(2) }}%</span>
+                            <span v-if="yoyTotals.fcYoy !== null">{{ yoyTotals.fcYoy.toFixed(1) }}%</span>
                             <span v-else>-</span>
                         </td>
                     </tr>
@@ -268,11 +268,11 @@
                             <td>{{ formatNum(row.prevAc) }}</td>
                             <td>{{ formatNum(row.prevFc) }}</td>
                             <td :class="row.acYoy !== null && row.acYoy < 100 ? 'text-danger' : 'text-success'">
-                                <span v-if="row.acYoy !== null">{{ row.acYoy.toFixed(2) }}%</span>
+                                <span v-if="row.acYoy !== null">{{ row.acYoy.toFixed(1) }}%</span>
                                 <span v-else>-</span>
                             </td>
                             <td :class="row.fcYoy !== null && row.fcYoy < 100 ? 'text-danger' : 'text-success'">
-                                <span v-if="row.fcYoy !== null">{{ row.fcYoy.toFixed(2) }}%</span>
+                                <span v-if="row.fcYoy !== null">{{ row.fcYoy.toFixed(1) }}%</span>
                                 <span v-else>-</span>
                             </td>
                         </tr>
@@ -284,11 +284,11 @@
                             <td style="font-weight: 600;">{{ formatNum(locGroup.total.prevAc) }}</td>
                             <td style="font-weight: 600;">{{ formatNum(locGroup.total.prevFc) }}</td>
                             <td :class="locGroup.total.acYoy !== null && locGroup.total.acYoy < 100 ? 'text-danger' : 'text-success'" style="font-weight: 600;">
-                                <span v-if="locGroup.total.acYoy !== null">{{ locGroup.total.acYoy.toFixed(2) }}%</span>
+                                <span v-if="locGroup.total.acYoy !== null">{{ locGroup.total.acYoy.toFixed(1) }}%</span>
                                 <span v-else>-</span>
                             </td>
                             <td :class="locGroup.total.fcYoy !== null && locGroup.total.fcYoy < 100 ? 'text-danger' : 'text-success'" style="font-weight: 600;">
-                                <span v-if="locGroup.total.fcYoy !== null">{{ locGroup.total.fcYoy.toFixed(2) }}%</span>
+                                <span v-if="locGroup.total.fcYoy !== null">{{ locGroup.total.fcYoy.toFixed(1) }}%</span>
                                 <span v-else>-</span>
                             </td>
                         </tr>
@@ -556,7 +556,7 @@ const tableTotals = computed(() => {
         });
         totals[`${col.key}_ac`] = acSum;
         totals[`${col.key}_fc`] = fcSum;
-        totals[`${col.key}_diff`] = fcSum === 0 ? 0 : Number(((acSum / fcSum) * 100).toFixed(2));
+        totals[`${col.key}_diff`] = fcSum === 0 ? 0 : Number(((acSum / fcSum) * 100).toFixed(1));
     });
     return totals;
 });
@@ -613,8 +613,8 @@ const yoyTableData = computed(() => {
             month: m.key,
             label: m.label,
             currAc, currFc, prevAc, prevFc,
-            acYoy: acYoy !== null ? Number(acYoy.toFixed(2)) : null,
-            fcYoy: fcYoy !== null ? Number(fcYoy.toFixed(2)) : null
+            acYoy: acYoy !== null ? Number(acYoy.toFixed(1)) : null,
+            fcYoy: fcYoy !== null ? Number(fcYoy.toFixed(1)) : null
         };
     });
 });
@@ -635,8 +635,8 @@ const yoyTotals = computed(() => {
 
     return {
         currAc, currFc, prevAc, prevFc,
-        acYoy: acYoy !== null ? Number(acYoy.toFixed(2)) : null,
-        fcYoy: fcYoy !== null ? Number(fcYoy.toFixed(2)) : null
+        acYoy: acYoy !== null ? Number(acYoy.toFixed(1)) : null,
+        fcYoy: fcYoy !== null ? Number(fcYoy.toFixed(1)) : null
     };
 });
 
@@ -682,8 +682,8 @@ const yoyLocationDetailsData = computed(() => {
                 month: m.key,
                 label: m.label,
                 currAc, currFc, prevAc, prevFc,
-                acYoy: acYoy !== null ? Number(acYoy.toFixed(2)) : null,
-                fcYoy: fcYoy !== null ? Number(fcYoy.toFixed(2)) : null
+                acYoy: acYoy !== null ? Number(acYoy.toFixed(1)) : null,
+                fcYoy: fcYoy !== null ? Number(fcYoy.toFixed(1)) : null
             };
         });
 
@@ -706,8 +706,8 @@ const yoyLocationDetailsData = computed(() => {
                 currFc: Number(totalCurrFc.toFixed(2)),
                 prevAc: Number(totalPrevAc.toFixed(2)),
                 prevFc: Number(totalPrevFc.toFixed(2)),
-                acYoy: totalAcYoy !== null ? Number(totalAcYoy.toFixed(2)) : null,
-                fcYoy: totalFcYoy !== null ? Number(totalFcYoy.toFixed(2)) : null
+                acYoy: totalAcYoy !== null ? Number(totalAcYoy.toFixed(1)) : null,
+                fcYoy: totalFcYoy !== null ? Number(totalFcYoy.toFixed(1)) : null
             }
         };
     });
